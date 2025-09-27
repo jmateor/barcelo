@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Rumbo al Barceló! Cumpleaños de José Federico 🎉</title>
+  <meta name="description" content="Nos vamos al Barceló Bávaro Palace, Punta Cana, a celebrar el cumpleaños de José Federico García. ¡Mira el contador y prepárate!" />
+
+  <!-- Open Graph / WhatsApp preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎉 Cumpleaños de José Federico – Barceló Bávaro Palace" />
+  <meta property="og:description" content="Grupo de amigos rumbo al Barceló Bávaro Palace, Punta Cana. Mira el contador y únete a la celebración." />
+  <meta property="og:image" content="https://www.bavaropalace.com/images/slides/slide-71.jpg" />
+  <meta property="og:url" content="" />
+
+  <style>
+    :root {
+      --bg1:#b3e5fc;
+      --bg2:#e1f5fe;
+      --fg:#042f2e;
+      --acc:#00bcd4;
+      --chip: rgba(255,255,255,.35);
+    }
+    body { margin:0; font-family: system-ui,sans-serif; color: var(--fg); background: linear-gradient(135deg,var(--bg1),var(--bg2)); overflow-x:hidden; }
+    .wrap{max-width:960px;margin:0 auto;padding:16px;}
+    header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0 8px;}
+    .brand{display:flex;align-items:center;gap:10px;}
+    .logo{width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px rgba(0,0,0,.12);backdrop-filter:blur(4px);}
+    h1{font-size:clamp(20px,4vw,32px);margin:0;line-height:1.1;}
+    .sub{opacity:.9;font-size:clamp(13px,2.3vw,16px);}
+    .card{position:relative;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.6);border-radius:24px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.12);overflow:hidden;}
+    .hero{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#0002;display:grid;place-items:center;isolation:isolate;}
+    .hero img{width:100%;height:100%;object-fit:cover;display:block;}
+    .hero .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 60%);}
+    .hero .cta{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.85);border-radius:999px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#0b1f2a;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.18);}
+    .hero .cta .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block;}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px;}
+    .chip{background:var(--chip);border:1px solid rgba(255,255,255,.7);padding:8px 12px;border-radius:999px;font-weight:600;backdrop-filter:blur(4px);}
+    .countdown{display:grid;grid-template-columns:repeat(4,minmax(70px,1fr));gap:10px;margin-top:14px;}
+    .box{background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:12px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.08);}
+    .num{font-size:clamp(22px,6vw,38px);font-weight:800;}
+    .lbl{font-size:12px;letter-spacing:.7px;text-transform:uppercase;opacity:.8;}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+    .btn{border:0;border-radius:12px;padding:12px 14px;font-weight:800;background:var(--acc);color:white;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.18);}
+    .btn.alt{background:#ffffffd1;color:var(--fg);border:1px solid rgba(0,0,0,.08);}
+    footer{text-align:center;opacity:.85;padding:22px 10px 40px;font-size:14px;}
+    .particles{position:fixed;inset:0;pointer-events:none;z-index:-1;}
+    .p{position:absolute;font-size:18px;opacity:.35;animation:float linear infinite;}
+    @keyframes float{from{transform:translateY(110vh) rotate(0deg);}to{transform:translateY(-10vh) rotate(360deg);}}
+    @media(max-width:520px){.countdown{grid-template-columns:repeat(2,1fr);}header{flex-direction:column;align-items:flex-start;}}
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" id="logoEmoji" aria-hidden="true">🌴</div>
+        <div>
+          <h1>¡Nos vamos al Barceló Bávaro Palace! 🏝️</h1>
+          <div class="sub">Celebrando el cumpleaños de <strong>José Federico García</strong> en Punta Cana.</div>
+        </div>
+      </div>
+      <div class="chip" id="todayChip">Hoy:</div>
+    </header>
+
+    <main class="card">
+      <section class="hero" id="hero"></section>
+
+      <div class="chips">
+        <div class="chip">📍 Barceló Bávaro Palace, Punta Cana</div>
+        <div class="chip">🎉 Cumpleaños de José Federico</div>
+        <div class="chip" id="themeChip">Tema del día: tropical</div>
+      </div>
+
+      <div class="countdown" role="timer" aria-live="polite">
+        <div class="box"><div class="num" id="d">0</div><div class="lbl">Días</div></div>
+        <div class="box"><div class="num" id="h">0</div><div class="lbl">Horas</div></div>
+        <div class="box"><div class="num" id="m">0</div><div class="lbl">Minutos</div></div>
+        <div class="box"><div class="num" id="s">0</div><div class="lbl">Segundos</div></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="shareBtn">Compartir por WhatsApp</button>
+        <button class="btn alt" id="copyBtn">Copiar enlace</button>
+      </div>
+    </main>
+
+    <footer>
+      Hecho con cariño por el grupo de amigos 💙 | Página responsive y lista para WhatsApp.
+    </footer>
+  </div>
+
+  <script>
+    // Fecha de destino: 31 octubre 2025 a las 23:59:59 (hora local)
+    const targetDate = new Date(2025, 9, 31, 23, 59, 59);
+
+    const THEMES=[
+      {name:'Aqua Breeze', emoji:'🌊', chips:['Arena blanca','Brisa marina','Coco frío']},
+      {name:'Sunset Vibes', emoji:'🌅', chips:['Atardecer dorado','Música chill','Fotos épicas']},
+      {name:'Green Paradise', emoji:'🌿', chips:['Selva suave','Sendero ligero','Relaj total']},
+      {name:'Candy Sky', emoji:'🍭', chips:['Cielo pastel','Selfies','Buen mood']},
+      {name:'Ocean Dream', emoji:'🐬', chips:['Splash','Piscina','Snorkel']},
+      {name:'Rosé Party', emoji:'🌸', chips:['Brindis','Amistad','Risassss']},
+      {name:'Cloud Nine', emoji:'☁️', chips:['Descanso','Spa','Cargar pilas']},
+    ];
+    const ICONS=['🥥','🌴','🌺','🌊','🐚','🍹','☀️'];
+
+    function pad(n){return String(n).padStart(2,'0');}
+
+    function setThemeByDay(){
+      const dayIndex=(new Date()).getDay();
+      const theme=THEMES[dayIndex%THEMES.length];
+      document.getElementById('themeChip').textContent=`Tema del día: ${theme.name}`;
+      document.getElementById('logoEmoji').textContent=theme.emoji;
+      const chips=document.querySelectorAll('.chips .chip');
+      if(chips.length>=3){
+        chips[1].textContent='🎉 Cumpleaños de José Federico';
+        chips[2].textContent=`${theme.emoji} ${theme.chips[0]} · ${theme.chips[1]} · ${theme.chips[2]}`;
+      }
+    }
+
+    function renderParticles(){
+      const box=document.getElementById('particles');
+      const w=window.innerWidth;
+      const count=Math.min(40,Math.max(18,Math.floor(w/30)));
+      box.innerHTML='';
+      for(let i=0;i<count;i++){
+        const p=document.createElement('div');
+        p.className='p';
+        p.textContent=ICONS[Math.floor(Math.random()*ICONS.length)];
+        p.style.left=Math.random()*100+'vw';
+        p.style.animationDuration=(12+Math.random()*18)+'s';
+        p.style.animationDelay=(-Math.random()*30)+'s';
+        p.style.fontSize=(16+Math.random()*22)+'px';
+        box.appendChild(p);
+      }
+    }
+
+    function updateTodayChip(){
+      const tz='America/Santo_Domingo';
+      const s=new Intl.DateTimeFormat('es-DO',{dateStyle:'full',timeStyle:'short',timeZone:tz}).format(new Date());
+      document.getElementById('todayChip').textContent=`Hoy: ${s} (${tz})`;
+    }
+
+    function showBirthdayVideo(){
+      const hero=document.getElementById('hero');
+      hero.innerHTML=`<iframe width="560" height="315" style="width:100%;height:100%;border:0;" 
+      src="https://www.youtube.com/embed/ZQXeJ-imzUk?autoplay=1&mute=1&rel=0" 
+      title="Es tu cumpleaños" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    }
+
+    function setHotelHero(){
+      const hero=document.getElementById('hero');
+      hero.innerHTML=`<a class="videoLink" id="videoLink" href="https://www.youtube.com/watch?v=FSMuWfeMf_A" target="_blank" rel="noopener">
+        <img src="https://www.bavaropalace.com/images/slides/slide-71.jpg" alt="Barceló Bávaro Palace – Punta Cana" />
+        <div class="overlay"></div>
+        <span class="cta"><span class="dot"></span> Ver video del hotel</span>
+      </a>`;
+    }
+
+    function tick(){
+      const diff=targetDate.getTime()-new Date().getTime();
+      if(diff<=0){
+        document.getElementById('d').textContent='00';
+        document.getElementById('h').textContent='00';
+        document.getElementById('m').textContent='00';
+        document.getElementById('s').textContent='00';
+        showBirthdayVideo();
+        document.getElementById('themeChip').textContent='🎂 ¡Hoy es el gran día!';
+        return;
+      }
+      const s=Math.floor(diff/1000);
+      const days=Math.floor(s/86400);
+      const hours=Math.floor((s%86400)/3600);
+      const mins=Math.floor((s%3600)/60);
+      const secs=Math.floor(s%60);
+      document.getElementById('d').textContent=pad(days);
+      document.getElementById('h').textContent=pad(hours);
+      document.getElementById('m').textContent=pad(mins);
+      document.getElementById('s').textContent=pad(secs);
+    }
+
+    function initShare(){
+      const shareBtn=document.getElementById('shareBtn');
+      const copyBtn=document.getElementById('copyBtn');
+      const url=window.location.href;
+      shareBtn.addEventListener('click',()=>{
+        const text=encodeURIComponent('🎉 ¡Vamos al Barceló Bávaro Palace a celebrar a José Federico! Mira el contador y prepárate 🏝️');
+        const link=encodeURIComponent(url);
+        const wa=`https://wa.me/?text=${text}%20${link}`;
+        window.open(wa,'_blank');
+      });
+      copyBtn.addEventListener('click',async()=>{
+        try{await navigator.clipboard.writeText(url); copyBtn.textContent='¡Enlace copiado!'; setTimeout(()=>copyBtn.textContent='Copiar enlace',1800);}
+        catch(e){alert('Copia el enlace desde la barra del navegador.');}
+      });
+    }
+
+    // Iniciar después de que cargue la página
+    window.addEventListener("load", () => {
+      setThemeByDay();
+      renderParticles();
+      updateTodayChip();
+      initShare();
+
+      if(new Date().getTime()>=targetDate.getTime()){
+        showBirthdayVideo();
+        document.getElementById('themeChip').textContent='🎂 ¡Hoy es el gran día!';
+      } else {
+        setHotelHero();
+        tick();
+        setInterval(tick, 1000); // ✅ Safari iOS ahora cuenta bien
+      }
+
+      let rto;
+      window.addEventListener('resize',()=>{clearTimeout(rto); rto=setTimeout(renderParticles,200);});
+    });
+  </script>
+</body>
+</html>
